@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java &amp; DSA Placement Prep — Complete Visual Studio</title>
+  <meta name="description" content="Unified Java & DSA placement preparation notes ordered by prep alignment: Packages & Collections, Arrays, Strings, Sliding Window, Recursion, Search & Sort, Linked Lists, Stacks, Projects, and Interview Q&A.">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #dbe3ee;
+      --rail-bg: #0f1c30;
+      --rail-card: #182944;
+      --rail-border: #283d5e;
+      --rail-ink: #e2e8f0;
+      --rail-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --rail-width: 308px;
+      --topbar-h: 54px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    button, input, a {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 9px;
+      transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.12s;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid #60a5fa;
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .app-shell.rail-collapsed {
+      grid-template-columns: 0 minmax(0, 1fr);
+    }
+
+    .app-shell.rail-collapsed .sidebar {
+      visibility: hidden;
+      pointer-events: none;
+      padding-inline: 0;
+      border-right: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--rail-bg);
+      color: var(--rail-ink);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+      border-right: 1px solid var(--rail-border);
+      min-width: 0;
+    }
+
+    .rail-head {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--rail-border);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      color: #081224;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+      color: #fff;
+    }
+
+    .brand-text small {
+      display: block;
+      font-size: 11px;
+      color: var(--rail-muted);
+    }
+
+    .progress-box {
+      margin-top: 12px;
+      background: var(--rail-card);
+      border: 1px solid var(--rail-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .progress-row strong {
+      color: #6ee7b7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: #2b3f5e;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #38bdf8);
+      transition: width 0.3s ease;
+    }
+
+    .rail-search-wrap {
+      padding: 10px 16px 8px;
+      flex-shrink: 0;
+    }
+
+    .rail-search {
+      width: 100%;
+      background: var(--rail-card);
+      border: 1px solid var(--rail-border);
+      color: #fff;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+
+    .rail-search::placeholder {
+      color: var(--rail-muted);
+    }
+
+    .rail-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 12px 18px;
+      scrollbar-width: thin;
+      scrollbar-color: #334b6e transparent;
+    }
+
+    .roadmap-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--rail-border);
+      background: rgba(56, 189, 248, 0.08);
+      color: #e0f2fe;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .roadmap-link:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: #38bdf8;
+    }
+
+    .roadmap-link[aria-current="page"] {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+
+    .phase-group {
+      margin-top: 12px;
+    }
+
+    .phase-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: #7dd3fc;
+      padding: 4px 8px;
+      margin-bottom: 4px;
+    }
+
+    .mod-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 9px;
+      margin-bottom: 3px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: #dbeafe;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+
+    .mod-btn:hover {
+      background: #1b2f4d;
+    }
+
+    .mod-btn[aria-current="page"] {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 750;
+      border-color: #93c5fd;
+    }
+
+    .mod-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      display: grid;
+      place-items: center;
+      font: 700 11px ui-monospace, Consolas, monospace;
+      margin-top: 1px;
+    }
+
+    .mod-btn[aria-current="page"] .mod-num {
+      background: #1d4ed8;
+      color: #fff;
+    }
+
+    .mod-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mod-name {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .mod-sub {
+      display: block;
+      font-size: 10.5px;
+      color: var(--rail-muted);
+      margin-top: 2px;
+    }
+
+    .mod-btn[aria-current="page"] .mod-sub {
+      color: #3b5998;
+    }
+
+    .mod-hits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
+    .hit-pill {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+    }
+
+    .mod-btn[aria-current="page"] .hit-pill {
+      background: #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .mod-check {
+      flex-shrink: 0;
+      margin-left: auto;
+      font-size: 13px;
+      color: #475569;
+      padding-top: 1px;
+    }
+
+    .mod-btn.is-done .mod-check {
+      color: #34d399;
+    }
+
+    .mod-btn[aria-current="page"].is-done .mod-check {
+      color: #047857;
+    }
+
+    .rail-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--rail-border);
+      font-size: 11px;
+      color: var(--rail-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .rail-foot button {
+      background: transparent;
+      border-color: var(--rail-border);
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 4px 8px;
+    }
+
+    .rail-foot button:hover {
+      background: var(--rail-card);
+      color: #fff;
+    }
+
+    /* Main Column */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      flex-shrink: 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .top-btn {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .top-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+    }
+
+    .top-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .top-btn.primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .top-btn.done-active {
+      background: var(--green-soft);
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .crumb {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .crumb small {
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .stage-container {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: var(--bg);
+    }
+
+    .loading-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2563eb, #14b8a6, #2563eb);
+      background-size: 200% 100%;
+      animation: shimmer 1.1s linear infinite;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+
+    .loading-bar.active {
+      opacity: 1;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .module-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    /* Roadmap Overview */
+    .roadmap-view {
+      height: 100%;
+      overflow-y: auto;
+      padding: 26px 28px 48px;
+    }
+
+    .roadmap-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #0f1c30 0%, #1d3557 62%, #134e4a 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.2vw, 38px);
+      line-height: 1.12;
+      letter-spacing: -0.9px;
+      margin: 8px 0 10px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 680px;
+      color: #cbd5e1;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .hero-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-btn.accent {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #082f49;
+    }
+
+    .hero-btn.accent:hover {
+      background: #7dd3fc;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(125px, 1fr));
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .stat-card span {
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .finder-bar {
+      margin: 22px 0 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .finder-bar input {
+      flex: 1 1 260px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 14px;
+    }
+
+    .finder-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .phase-section {
+      margin-top: 26px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .phase-header h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.4px;
+    }
+
+    .phase-header span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .mod-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 17px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .mod-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.09);
+    }
+
+    .mod-card.is-done {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-badge {
+      font: 700 11px ui-monospace, Consolas, monospace;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: #1d4ed8;
+    }
+
+    .card-done-btn {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-weight: 650;
+    }
+
+    .mod-card.is-done .card-done-btn {
+      background: var(--green-soft);
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .mod-card h3 {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+    }
+
+    .mod-why {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .topic-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .topic-tag.matched {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #eef2f7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .open-btn {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .open-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Mobile Modal Drawer */
+    dialog.mobile-drawer {
+      inset: 0;
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    dialog.mobile-drawer::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    .drawer-sheet {
+      width: min(320px, 86dvw);
+      height: 100dvh;
+      background: var(--rail-bg);
+      color: var(--rail-ink);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .drawer-close-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--rail-border);
+    }
+
+    .drawer-close-row strong {
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .drawer-close-btn {
+      background: var(--rail-card);
+      border-color: var(--rail-border);
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell,
+      .app-shell.rail-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .desktop-rail-btn {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .roadmap-view {
+        padding: 16px 14px 36px;
+      }
+
+      .hero {
+        padding: 20px 18px;
+      }
+
+      .hero-stats {
+        width: 100%;
+      }
+
+      .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        padding: 0 10px;
+        gap: 6px;
+      }
+
+      .top-btn {
+        padding: 6px 8px;
+      }
+
+      .hide-xs {
+        display: none;
+      }
+
+      .crumb small {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="desktopSidebar" aria-label="Prep Alignment Navigation">
+      <div class="rail-head">
+        <div class="brand">
+          <div class="brand-mark">{ }</div>
+          <div class="brand-text">
+            <strong>Java &amp; DSA Prep Hub</strong>
+            <small>13 Lecturer Labs · Ordered</small>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-row">
+            <span>Prep progress</span>
+            <strong id="progText">0 / 13 done</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail-search-wrap">
+        <input class="rail-search" id="railSearch" type="search" placeholder="Search modules or topics… (/)" aria-label="Search modules and topics">
+      </div>
+
+      <nav class="rail-scroll" id="desktopNav" aria-label="Curriculum steps"></nav>
+
+      <div class="rail-foot">
+        <span>Alt + ← / → switch labs</span>
+        <button type="button" id="resetProgBtn">Reset</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="top-left">
+          <button type="button" class="top-btn desktop-rail-btn" id="toggleRailBtn" aria-label="Toggle sidebar" aria-expanded="true">◧ Sidebar</button>
+          <button type="button" class="top-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open curriculum menu" aria-expanded="false" aria-controls="mobileDrawer">☰ <span class="hide-xs">Curriculum</span></button>
+          <div class="crumb" id="topCrumb"><small>PREP ALIGNMENT</small>Study Roadmap</div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="top-btn hidden" id="markDoneBtn">✓ Mark done</button>
+          <button type="button" class="top-btn" id="prevModBtn" title="Previous module (Alt + Left)">← <span class="hide-sm">Prev</span></button>
+          <button type="button" class="top-btn primary" id="nextModBtn" title="Next module (Alt + Right)"><span class="hide-sm">Next</span> →</button>
+          <a class="top-btn hidden" id="openRawBtn" href="#" target="_blank" rel="noopener noreferrer" title="Open module in new tab">↗</a>
+        </div>
+      </header>
+
+      <main class="stage-container" id="stageContainer">
+        <div class="loading-bar" id="loadingBar"></div>
+
+        <section class="roadmap-view" id="roadmapView" aria-label="Prep Alignment Roadmap">
+          <div class="roadmap-inner">
+            <div class="hero">
+              <div>
+                <div class="hero-eyebrow">Complete Java &amp; DSA Placement Curriculum</div>
+                <h1>All Lecturer Notes, Ordered for Prep.</h1>
+                <p>Every interactive lab, visualizer, Java program, project, and placement Q&amp;A merged into one continuous study portal — arranged from Core Java fundamentals to Data Structures, Algorithms, and Interviews.</p>
+                <div class="hero-cta">
+                  <button type="button" class="hero-btn accent" id="startPrimaryBtn">Start Step 01 · Packages &amp; Collections →</button>
+                  <button type="button" class="hero-btn" id="resumeBtn" style="display:none"></button>
+                </div>
+              </div>
+              <div class="hero-stats">
+                <div class="stat-card"><strong>13</strong><span>Interactive Modules</span></div>
+                <div class="stat-card"><strong>5</strong><span>Prep Phases</span></div>
+                <div class="stat-card"><strong>350+</strong><span>Java Programs</span></div>
+                <div class="stat-card"><strong>100%</strong><span>Offline Ready</span></div>
+              </div>
+            </div>
+
+            <div class="finder-bar">
+              <input type="search" id="roadmapSearch" placeholder="Find any topic across all 13 labs (e.g. HashMap, Kadane, N-Queens, Binary Search, Monotonic Stack, HR)…" aria-label="Find topic across all labs">
+              <span class="finder-hint" id="finderCount">Showing all 13 modules across 5 prep phases</span>
+            </div>
+
+            <div id="roadmapGrid"></div>
+          </div>
+        </section>
+
+        <iframe class="module-frame hidden" id="moduleFrame" title="Interactive study module"></iframe>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="mobile-drawer" id="mobileDrawer" aria-label="Curriculum menu">
+    <div class="drawer-sheet">
+      <div class="drawer-close-row">
+        <strong>Prep Alignment (13 Labs)</strong>
+        <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu" autofocus>✕ Close</button>
+      </div>
+      <div class="rail-search-wrap">
+        <input class="rail-search" id="mobileSearch" type="search" placeholder="Search modules or topics…" aria-label="Search modules and topics">
+      </div>
+      <nav class="rail-scroll" id="mobileNav" aria-label="Mobile curriculum steps"></nav>
+    </div>
+  </dialog>
+
+  <script>
+    const CURRICULUM = [
+      {
+        phase: "Phase 1 · Core Java & Toolkit",
+        phaseDesc: "Master Java packages, Collections, built-in array APIs, memory copying, and Strings before tackling DSA patterns.",
+        modules: [
+          {
+            id: "01-packages-collections",
+            step: "01",
+            file: "modules/01-java-packages-collections.html",
+            title: "Java Packages & Collections",
+            sub: "Packages · List · Set · Queue · Map · Tools",
+            why: "Build fluency with java.lang, java.util, List, Set, Queue, Map, and Collections utilities used in every coding round.",
+            tags: ["Packages", "ArrayList", "HashSet", "PriorityQueue", "HashMap", "Collections"]
+          },
+          {
+            id: "02-arrays-methods",
+            step: "02",
+            file: "modules/02-arrays-builtin-methods.html",
+            title: "Arrays: Built-in Methods",
+            sub: "24 examples · 8 categories · Streams",
+            why: "Learn Arrays.sort, binarySearch, fill, copyOf, equals, deepToString, and IntStream shortcuts.",
+            tags: ["Arrays.sort", "binarySearch", "copyOf", "deepEquals", "Streams"]
+          },
+          {
+            id: "03-arrays-copy",
+            step: "03",
+            file: "modules/03-arrays-copy-visualized.html",
+            title: "Arrays: Copying Visualized",
+            sub: "Reference · Shallow · Deep Copy",
+            why: "Visualize stack references vs heap arrays so you never hit aliasing bugs in 2D arrays or backtracking.",
+            tags: ["Aliasing", "clone()", "Shallow Copy", "Deep Copy", "JVM Memory"]
+          },
+          {
+            id: "04-strings-lab",
+            step: "04",
+            file: "modules/04-strings-practice-lab.html",
+            title: "Strings, StringBuilder & StringBuffer",
+            sub: "Immutability · String Pool · Methods",
+            why: "Understand String immutability, pool == vs .equals(), and O(n) text building with StringBuilder.",
+            tags: ["String Pool", "StringBuilder", "StringBuffer", "charAt", "substring"]
+          }
+        ]
+      },
+      {
+        phase: "Phase 2 · Arrays & Window Patterns",
+        phaseDesc: "Move from foundational array problem-solving into Day 02's high-frequency Sliding Window and Two-Pointer techniques.",
+        modules: [
+          {
+            id: "05-arrays-60",
+            step: "05",
+            file: "modules/05-arrays-60-challenges.html",
+            title: "Array Arcade · 60 Challenges",
+            sub: "Day 01 · 60 animated Java challenges",
+            why: "Drill core array logic: traversal, extrema, frequencies, rotations, subarrays, and in-place moves.",
+            tags: ["60 Challenges", "Traversal", "Rotation", "Subarrays", "Frequency"]
+          },
+          {
+            id: "06-sliding-window",
+            step: "06",
+            file: "modules/06-day02-sliding-window.html",
+            title: "Day 02 · Sliding Window & Two Pointers",
+            sub: "8 techniques · 60 practice programs",
+            why: "Master Fixed Window, Variable Window, Two Pointers, Prefix Sum, Frequency Map, and Monotonic Deque.",
+            tags: ["Fixed Window", "Variable Window", "Two Pointers", "Prefix Sum", "Monotonic Deque"]
+          }
+        ]
+      },
+      {
+        phase: "Phase 3 · Recursion, Search & Sort",
+        phaseDesc: "Understand recursive thinking & backtracking, then tackle Day 04's Binary Search, Sorting, Intervals, and Matrices.",
+        modules: [
+          {
+            id: "07-recursion-backtracking",
+            step: "07",
+            file: "modules/07-recursion-backtracking.html",
+            title: "Recursion & Backtracking",
+            sub: "47 problems · 94 Java programs",
+            why: "Build recursive intuition (base case, call stack, loop vs recursion) and backtracking templates before divide-and-conquer.",
+            tags: ["Call Stack", "Base Case", "Subsets", "Permutations", "Backtracking"]
+          },
+          {
+            id: "08-search-sort-matrix",
+            step: "08",
+            file: "modules/08-day04-search-sort-matrix.html",
+            title: "Day 04 · Search, Sort & Matrix",
+            sub: "35 programs · 70 test cases · 470 steps",
+            why: "Visualize Binary Search bounds, Rotated Arrays, Search on Answer, Sorting, Intervals, and 2D Matrices.",
+            tags: ["Binary Search", "Rotated Array", "Sorting", "Merge Intervals", "2D Matrix"]
+          }
+        ]
+      },
+      {
+        phase: "Phase 4 · Linked Lists & Stacks",
+        phaseDesc: "Build custom node-based data structures from scratch (Day 05–06) and apply Stacks to LeetCode & real-world projects.",
+        modules: [
+          {
+            id: "09-linked-lists",
+            step: "09",
+            file: "modules/09-day05-linked-lists.html",
+            title: "Day 05 · Linked Lists Classroom",
+            sub: "Singly · Doubly · Circular · 48 programs",
+            why: "Learn pointer manipulation from scratch across Singly, Doubly, and Circular lists plus classic LeetCode patterns.",
+            tags: ["Singly LL", "Doubly LL", "Circular LL", "Fast & Slow", "Reversal"]
+          },
+          {
+            id: "10-stack-animated",
+            step: "10",
+            file: "modules/10-day06-stack-animated-lab.html",
+            title: "Day 06 · Stack Animated Lab",
+            sub: "53 programs · Basics to Monotonic Stack",
+            why: "Master LIFO mechanics, bracket validation, infix/postfix expressions, Min Stack, and Monotonic Stack.",
+            tags: ["push/pop", "Valid Parentheses", "Postfix", "Min Stack", "Monotonic Stack"]
+          },
+          {
+            id: "11-stack-implementations",
+            step: "11",
+            file: "modules/11-stack-implementations-drill.html",
+            title: "Stack Implementations & Interview Drill",
+            sub: "4 implementations · 18 LeetCode walkthroughs",
+            why: "Compare Array vs Linked List vs java.util.Stack vs ArrayDeque side-by-side and drill 18 top interview problems.",
+            tags: ["ArrayDeque", "Daily Temperatures", "Stock Span", "LC 20/155/739"]
+          },
+          {
+            id: "12-stack-projects",
+            step: "12",
+            file: "modules/12-stack-professional-projects.html",
+            title: "Stack Real-World Projects",
+            sub: "10 industry-inspired Java projects",
+            why: "See how Stacks power deployment rollbacks, undo/redo carts, path resolvers, and API call trace monitors.",
+            tags: ["Rollback", "Undo/Redo", "Bracket Diagnostics", "Path Resolver", "Projects"]
+          }
+        ]
+      },
+      {
+        phase: "Phase 5 · Placement Interview Prep",
+        phaseDesc: "Bring everything together with structured answers for Resume, Project deep-dives, Internship, HR, and Behavioural rounds.",
+        modules: [
+          {
+            id: "13-placement-qa",
+            step: "13",
+            file: "modules/13-placement-interview-qa.html",
+            title: "Placement Interview Q&A",
+            sub: "Resume · Projects · HR · Behavioural",
+            why: "Prepare crisp, confident answers for technical project discussions, internship reviews, and HR rounds.",
+            tags: ["Resume", "Projects", "Internship", "HR Round", "Behavioural"]
+          }
+        ]
+      }
+    ];
+
+    const TOPIC_INDEX = {"01-java-packages-collections.html": ["Built-in packages & import", "Fully qualified names", "Create your own package", "ArrayList", "LinkedList", "Vector", "Stack (legacy)", "HashSet", "LinkedHashSet", "TreeSet", "Queue (FIFO)", "PriorityQueue", "ArrayDeque (Deque)", "ArrayDeque as a Stack", "HashMap", "LinkedHashMap", "TreeMap", "Hashtable (legacy)", "Generics", "Iterator", "Collections.sort()", "Collections.reverse() / swap()", "Collections.min() / max() / frequency()", "Comparator", "Count occurrences", "Remove duplicates", "Balanced parentheses", "ArrayList · add(value)", "ArrayList · add(index, value)", "ArrayList · get(index)", "ArrayList · set(index, value)", "ArrayList · remove(index)", "ArrayList · remove(object)", "ArrayList · contains()", "ArrayList · indexOf()", "ArrayList · lastIndexOf()", "ArrayList · size()", "ArrayList · isEmpty()", "ArrayList · clear()", "ArrayList · addAll()", "ArrayList · removeAll()", "ArrayList · retainAll()", "ArrayList · sort()", "LinkedList · add(value)", "LinkedList · add(index, value)", "LinkedList · get(index)", "LinkedList · set(index, value)", "LinkedList · remove(index)", "LinkedList · remove(object)", "LinkedList · contains()", "LinkedList · indexOf()", "LinkedList · lastIndexOf()", "LinkedList · size()", "LinkedList · isEmpty()", "LinkedList · clear()", "LinkedList · addAll()", "LinkedList · removeAll()", "LinkedList · retainAll()", "LinkedList · sort()", "LinkedList · addFirst()", "LinkedList · addLast()", "LinkedList · getFirst()", "LinkedList · getLast()", "LinkedList · removeFirst()", "LinkedList · removeLast()", "Vector · add(value)", "Vector · add(index, value)", "Vector · get(index)", "Vector · set(index, value)", "Vector · remove(index)", "Vector · remove(object)", "Vector · contains()", "Vector · indexOf()", "Vector · lastIndexOf()", "Vector · size()", "Vector · isEmpty()", "Vector · clear()", "Vector · addAll()", "Vector · removeAll()", "Vector · retainAll()", "Vector · sort()", "Vector · addElement()", "Vector · elementAt()", "Vector · firstElement()", "Vector · lastElement()", "Vector · removeElement()", "Vector · capacity()", "Stack · push()", "Stack · pop()", "Stack · peek()", "Stack · empty()", "Stack · search()", "Stack · size()", "Stack · isEmpty()", "Stack · clear()", "Stack · contains()", "HashSet · add()", "HashSet · add(duplicate)", "HashSet · remove()", "HashSet · contains()", "HashSet · size()", "HashSet · isEmpty()", "HashSet · clear()", "HashSet · addAll()", "HashSet · retainAll()", "HashSet · removeAll()", "LinkedHashSet · add()", "LinkedHashSet · add(duplicate)", "LinkedHashSet · remove()", "LinkedHashSet · contains()", "LinkedHashSet · size()", "LinkedHashSet · isEmpty()", "LinkedHashSet · clear()", "LinkedHashSet · addAll()", "LinkedHashSet · retainAll()", "LinkedHashSet · removeAll()", "TreeSet · add()", "TreeSet · add(duplicate)", "TreeSet · remove()", "TreeSet · contains()", "TreeSet · size()", "TreeSet · isEmpty()", "TreeSet · clear()", "TreeSet · addAll()", "TreeSet · retainAll()", "TreeSet · removeAll()", "TreeSet · first()", "TreeSet · last()", "TreeSet · higher()", "TreeSet · lower()", "TreeSet · ceiling()", "TreeSet · floor()", "TreeSet · pollFirst()", "TreeSet · pollLast()", "TreeSet · subSet()", "Queue · offer()", "Queue · add()", "Queue · poll()", "Queue · remove()", "Queue · peek()", "Queue · element()", "Queue · poll(empty)", "Queue · contains()", "Queue · size()", "Queue · isEmpty()", "Queue · clear()", "PriorityQueue · offer()", "PriorityQueue · add()", "PriorityQueue · poll()", "PriorityQueue · remove()", "PriorityQueue · peek()", "PriorityQueue · element()", "PriorityQueue · poll(empty)", "PriorityQueue · contains()", "PriorityQueue · size()", "PriorityQueue · isEmpty()", "PriorityQueue · clear()", "ArrayDeque · addFirst()", "ArrayDeque · addLast()", "ArrayDeque · getFirst()", "ArrayDeque · getLast()", "ArrayDeque · removeFirst()", "ArrayDeque · removeLast()", "ArrayDeque · offer()", "ArrayDeque · add()", "ArrayDeque · poll()", "ArrayDeque · remove()", "ArrayDeque · peek()", "ArrayDeque · element()", "ArrayDeque · poll(empty)", "ArrayDeque · contains()", "ArrayDeque · size()", "ArrayDeque · isEmpty()", "ArrayDeque · clear()", "ArrayDeque · offerFirst()", "ArrayDeque · offerLast()", "ArrayDeque · pollFirst()", "ArrayDeque · pollLast()", "ArrayDeque · peekFirst()", "ArrayDeque · peekLast()", "ArrayDeque · push()", "ArrayDeque · pop()", "ArrayDeque as a Stack · push()", "ArrayDeque as a Stack · pop()", "ArrayDeque as a Stack · peek()", "ArrayDeque as a Stack · size()", "ArrayDeque as a Stack · isEmpty()", "ArrayDeque as a Stack · clear()", "HashMap · put()", "HashMap · put(existing key)", "HashMap · get()", "HashMap · getOrDefault()", "HashMap · containsKey()", "HashMap · containsValue()", "HashMap · remove()", "HashMap · replace()", "HashMap · putIfAbsent()", "HashMap · keySet()", "HashMap · values()", "HashMap · entrySet()", "HashMap · size()", "HashMap · isEmpty()", "HashMap · clear()", "HashMap · merge()", "LinkedHashMap · put()", "LinkedHashMap · put(existing key)", "LinkedHashMap · get()", "LinkedHashMap · getOrDefault()", "LinkedHashMap · containsKey()", "LinkedHashMap · containsValue()", "LinkedHashMap · remove()", "LinkedHashMap · replace()", "LinkedHashMap · putIfAbsent()", "LinkedHashMap · keySet()", "LinkedHashMap · values()", "LinkedHashMap · entrySet()", "LinkedHashMap · size()", "LinkedHashMap · isEmpty()", "LinkedHashMap · clear()", "LinkedHashMap · merge()", "TreeMap · put()", "TreeMap · put(existing key)", "TreeMap · get()", "TreeMap · getOrDefault()", "TreeMap · containsKey()", "TreeMap · containsValue()", "TreeMap · remove()", "TreeMap · replace()", "TreeMap · putIfAbsent()", "TreeMap · keySet()", "TreeMap · values()", "TreeMap · entrySet()", "TreeMap · size()", "TreeMap · isEmpty()", "TreeMap · clear()", "TreeMap · merge()", "TreeMap · firstKey()", "TreeMap · lastKey()", "TreeMap · higherKey()", "TreeMap · lowerKey()", "TreeMap · ceilingKey()", "TreeMap · floorKey()", "TreeMap · pollFirstEntry()", "TreeMap · pollLastEntry()", "Hashtable · put()", "Hashtable · put(existing key)", "Hashtable · get()", "Hashtable · getOrDefault()", "Hashtable · containsKey()", "Hashtable · containsValue()", "Hashtable · remove()", "Hashtable · replace()", "Hashtable · putIfAbsent()", "Hashtable · keySet()", "Hashtable · values()", "Hashtable · entrySet()", "Hashtable · size()", "Hashtable · isEmpty()", "Hashtable · clear()", "Hashtable · merge()", "java.lang", "java.util", "java.io", "java.time", "java.math", "java.net", "java.sql", "java.nio.file", "java.text", "java.util.concurrent", "ArrayDeque as Queue", "ArrayDeque as Stack"], "02-arrays-builtin-methods.html": ["Arrays.toString()", "length", "Arrays.sort()", "Arrays.sort() – range", "Arrays.binarySearch()", "Arrays.fill()", "Arrays.fill() – range", "Arrays.setAll()", "clone()", "Arrays.copyOf()", "Arrays.copyOfRange()", "System.arraycopy()", "Arrays.equals()", "Arrays.compare()", "Arrays.mismatch()", "Arrays.deepToString()", "Arrays.deepEquals()", "Arrays.asList()", "Arrays.stream().sum()", "Arrays.stream().min()", "Arrays.stream().max()", "Arrays.stream().average()", "Arrays.stream().filter()", "Arrays.stream().count()"], "03-arrays-copy-visualized.html": ["Reference copying (aliasing)", "Shallow copying", "Deep copying"], "04-strings-practice-lab.html": ["String • immutable", "StringBuilder • mutable", "StringBuffer • mutable", "String pool & ==", "length()", "charAt()", "substring(start)", "substring(start, end)", "equals()", "equalsIgnoreCase()", "compareTo()", "contains()", "indexOf()", "lastIndexOf()", "startsWith()", "endsWith()", "toUpperCase()", "toLowerCase()", "trim()", "strip()", "replace()", "replaceAll()", "split()", "concat()", "isEmpty()", "isBlank()", "toCharArray()", "repeat()", "String.valueOf()", "String.join()", "append()", "insert()", "delete()", "deleteCharAt()", "reverse()", "setCharAt()", "capacity()", "ensureCapacity()", "setLength()", "substring()", "toString()", "Reverse a string", "Palindrome check", "Count vowels", "Count occurrences", "Remove spaces", "Remove duplicate letters", "Count words", "Anagram check", "Toggle letter case", "Compress repeated letters", "Count consonants", "Count digits", "Count uppercase letters", "Count lowercase letters", "Count spaces", "Count punctuation marks", "Keep only digits", "Keep only letters", "Remove vowels", "Keep only vowels", "Characters at even indices", "Characters at odd indices", "Sum digits in text", "Mask digits", "Double each character", "Replace spaces with hyphens", "First three characters", "Last three characters", "Remove first and last letters", "Rotate left by two", "Rotate right by two", "Capitalize first letter", "Extract email username", "Extract email domain", "File extension", "Remove file extension", "Mask phone number", "Insert a separator", "Delete a middle character", "Replace a word", "Clean extra whitespace", "Join words with commas", "First non-repeating character", "First repeating character", "Most frequent letter", "Count a substring including overlaps", "Longest word", "Shortest word", "Reverse word order", "Sort characters", "Check if only digits", "Check rotation", "Build initials", "Longest run of one character", "String", "StringBuffer", "StringBuilder"], "05-arrays-60-challenges.html": ["Print every element", "Sum of elements", "Average of elements", "Largest element", "Smallest element", "Count even numbers", "Count odd numbers", "Positive, negative and zero", "Sum of even and odd values", "Product of elements", "Linear search", "Count a target value", "First and last occurrence", "Print all matching indices", "Check if array is sorted", "Detect duplicates", "Frequency of each element", "Print non-repeating elements", "Second largest distinct value", "Second smallest distinct value", "Reverse an array", "Copy an array", "Original", "Copy", "Double each element", "Replace negative values", "Swap first and last", "Left rotate by one", "Right rotate by one", "Left rotate by k", "Result", "Insert an element", "Delete an element", "Move zeros to the end", "Separate even and odd", "Join two arrays", "Merge sorted arrays", "Bubble sort", "Selection sort", "Insertion sort", "Binary search", "Remove sorted duplicates", "Unique prefix", "Intersection of two arrays", "Build a prefix sum array", "Prefix", "Range sum using prefix sums", "Equilibrium index", "Pair sum (brute force)", "Pair sum (two pointers)", "Maximum sum of k consecutive values", "Maximum subarray sum (Kadane)", "Find a missing number", "Majority element (voting)", "Single number using XOR", "Transpose a matrix", "A row 0", "A row 1", "T row 0", "T row 1", "T row 2", "Sum all matrix elements", "Row sums", "Column sums", "Main diagonal sum", "A row 2", "Secondary diagonal sum", "Add two matrices", "B row 0", "B row 1", "Result row 0", "Result row 1", "Search in a matrix", "Largest element in a matrix", "Flatten a matrix", "Flat array", "Array basics", "Search & count", "Array transformations", "Sorting & merging", "Problem-solving patterns", "2D arrays & matrices"], "06-day02-sliding-window.html": ["Brute force", "Fixed-size sliding window", "Variable-size sliding window", "Two pointers", "Prefix sum", "Frequency map", "Exactly k using at most", "Monotonic deque", "Every window sum", "Maximum window sum", "Minimum window sum", "Maximum average", "Count windows above a target", "Count windows equal to a target", "First qualifying window", "Best window starting index", "Closest sum to target", "Even-sum windows", "Divisible window sums", "Maximum window product", "Most even numbers", "Fewest odd numbers", "All-positive windows", "Most zeros", "Windows with enough negatives", "Most multiples of three", "Zero-free windows", "Energy of a signal", "Maximum positive contribution", "Busy hours in a window", "Maximum absolute movement", "Balanced parity windows", "Longest affordable segment", "Shortest segment reaching target", "Count affordable segments", "Count segments below budget", "Count exact-sum segments", "Longest exact-sum segment", "Best sum within budget", "Longest ones after flips", "Longest segment with limited odds", "Shortest segment with enough evens", "Count segments with limited odds", "Count segments with exactly k odds", "Most vowels in a substring", "Fewest vowels in a substring", "All-vowel substrings", "Exact vowel count", "Longest substring without repeats", "Longest substring with k distinct limit", "Count substrings with limited distinct letters", "Longest substring with limited consonants", "Minimum covering substring", "Find all anagram start indices", "Permutation inside a string", "Substrings containing a, b and c", "Distinct values in every window", "Maximum diversity", "Windows without duplicates", "Longest subarray with limited distinct values", "Longest unique integer segment", "Count subarrays with exactly k distinct values", "Maximum of each window", "Minimum of each window", "First negative in every window", "Longest stable range", "Group all ones with minimum swaps", "Longest repeating character replacement"], "07-recursion-backtracking.html": ["Print N to 1", "Factorial", "Sum of 1 to N", "Print numbers 1 to N", "Loop", "Print even numbers", "Print odd numbers", "Print array in reverse", "Sum of even numbers", "Calculate a power", "Multiply using addition", "Count occurrences in array", "Linear search", "Count vowels in a string", "Find minimum in an array", "Count zeros in a number", "Sum of digits", "Count digits", "Greatest common divisor", "Sum of array", "Maximum in an array", "Generate binary strings", "Recursive choices", "Iterative expansion", "Generate strings using A and B", "String subsequences", "Take or skip", "Iterative doubling", "Fibonacci Number", "Simple recursion", "Regular iteration", "Climbing Stairs", "Recursion + memoization", "Power of Two", "Recursive division", "Power of Three", "Add Digits", "Recursive rounds", "Nested loops", "Reverse String", "Recursive two pointers", "Regular two pointers", "Valid Palindrome", "Binary Search", "Recursive search", "While loop", "Reduce a Number to Zero", "Pow(x, n)", "Iterative fast power", "Unique Paths", "Recursive counting", "Dynamic programming", "Subsets", "Loop backtracking", "Include / exclude recursion", "Subsets II", "Sorted backtracking", "Bitmask + set", "Permutations", "Used array", "Swap backtracking", "Combinations", "Combination Sum", "Take or skip recursion", "Generate Parentheses", "Pruned backtracking", "Brute force recursion", "Phone Letter Combinations", "Recursive backtracking", "Letter Case Permutation", "Palindrome Partitioning", "Backtracking cuts", "Try every cut pattern", "Target Sum", "Plus or minus recursion", "Map of sum counts", "Combination Sum III", "Backtracking with pruning", "Bitmask enumeration", "Letter Tile Possibilities", "Frequency array", "Sorted tiles and used array", "Permutations II", "Sorted array + used", "Swap with a set"], "08-day04-search-sort-matrix.html": ["Find a target", "First occurrence", "Last occurrence", "Lower bound", "Upper bound", "Count target occurrences", "Search insert position", "Floor of a target", "Search in rotated array", "Minimum in rotated array", "Find a peak element", "Integer square root", "Minimum eating speed", "Minimum ship capacity", "Bubble sort warm-up", "Merge two sorted arrays", "Merge sort", "Quick sort", "Partition around a pivot", "Kth smallest using sorting", "Sort 0s, 1s and 2s", "Merge overlapping intervals", "Insert an interval", "Can attend all meetings?", "Remove minimum overlapping intervals", "Row-wise traversal", "Column-wise traversal", "Main diagonal", "Secondary diagonal", "Spiral matrix", "Transpose a matrix", "Rotate image 90° clockwise", "Search a sorted matrix", "Row with maximum sum", "Diagonal sum without double counting"], "09-day05-linked-lists.html": ["Create a node", "Connect three nodes", "display()", "size()", "search()", "addFirst()", "addLast()", "insertAt()", "removeFirst()", "removeLast()", "removeAt()", "reverse()", "Traverse and print", "Count nodes", "Sum of node values", "Maximum value", "Minimum value", "Search for a value", "Count even values", "Find the last node", "Value at an index", "Update a node", "Insert at the beginning", "Insert at the end", "Insert at an index", "Delete the first node", "Delete the last node", "Delete at an index", "Remove all matching values", "Remove duplicates from sorted list", "Insert into a sorted list", "Delete a node given only that node", "Reverse linked list", "Middle of a linked list", "Detect a cycle", "Merge two sorted lists", "Intersection of two lists", "Remove Nth node from the end", "Swap nodes in pairs", "Palindrome linked list", "Rotate right by k", "Odd-even positions", "Add two numbers", "Find start of a cycle", "Remove middle node", "Reverse a section", "Partition around a value", "Binary list to decimal", "Swap kth values", "Create a doubly linked list", "Forward and backward traversal", "Insert at the front", "Insert after a node", "Delete a middle node", "Reverse a doubly linked list", "Create a circular list", "Count circular nodes", "Insert at the end of a circular list", "Singly", "Doubly", "Circular singly", "Circular doubly"], "10-day06-stack-animated-lab.html": ["push()", "pop()", "peek()", "isEmpty()", "size()", "display()", "clear()", "search()", "isFull()", "Reverse numbers", "Reverse a string", "Palindrome check", "Sum of popped values", "Find maximum in a stack", "Copy and preserve a stack", "Delete the middle item", "Undo recent actions", "Convert decimal to binary", "Overflow and underflow", "Valid parentheses", "Remove adjacent duplicates", "Apply backspaces", "Make the string good", "Remove stars", "Minimum bracket additions", "Baseball game scoring", "Crawler log folder depth", "Evaluate postfix expression", "Evaluate prefix expression", "Infix to postfix", "Min Stack", "Queue using two stacks", "Sort a stack using another stack", "Next greater element", "Next smaller element", "Previous greater element", "Previous smaller element", "Daily temperatures", "Stock span", "Next greater element I", "Next greater in a circular array", "Largest rectangle in histogram", "Asteroid collision", "Array-based stack", "Linked-list-based stack"], "11-stack-implementations-drill.html": ["Stack using an array", "Stack using a linked list", "Regular approach: Java Stack", "Modern alternative: ArrayDeque", "Reverse a string", "Reverse an array", "Valid parentheses · LC 20", "Remove adjacent duplicates · LC 1047", "Baseball game · LC 682", "Backspace string compare · LC 844", "Make the string great · LC 1544", "Remove stars · LC 2390", "Min stack · LC 155", "Queue using two stacks · LC 232", "Next greater element I · LC 496", "Daily temperatures · LC 739", "Online stock span · LC 901", "Evaluate reverse Polish notation · LC 150", "Simplify path · LC 71", "Validate stack sequences · LC 946", "Final prices with discount · LC 1475", "Remove outer parentheses · LC 1021"], "12-stack-professional-projects.html": ["Software Deployment Rollback", "Digital Wallet Transaction Reversal", "E-commerce Cart Undo & Redo", "Warehouse Pallet Retrieval", "Code Editor Bracket Diagnostics", "File Explorer Path Resolver", "Stock Market Price Span Analytics", "API Call Stack Trace Monitor", "Point-of-Sale Formula Engine", "IoT Temperature Spike Analytics"], "13-placement-interview-qa.html": ["Resume & skills", "Projects: Understanding", "Projects: Contribution", "Projects: Critical thinking", "Internship experience", "HR: Personal & professional", "HR: Career & company", "Behavioural & situational", "Challenging HR questions", "All questions"]};
+
+    const ALL_MODULES = CURRICULUM.flatMap(p => p.modules.map(m => ({ ...m, phase: p.phase })));
+    const STORAGE_DONE = "allforone-prep-done-v1";
+    const STORAGE_LAST = "allforone-prep-last-v1";
+
+    let doneSet = new Set(loadJson(STORAGE_DONE, []));
+    let activeId = null; // null = roadmap
+    let searchQuery = "";
+
+    const appShell = document.getElementById("appShell");
+    const desktopNav = document.getElementById("desktopNav");
+    const mobileNav = document.getElementById("mobileNav");
+    const railSearch = document.getElementById("railSearch");
+    const mobileSearch = document.getElementById("mobileSearch");
+    const roadmapSearch = document.getElementById("roadmapSearch");
+    const roadmapView = document.getElementById("roadmapView");
+    const roadmapGrid = document.getElementById("roadmapGrid");
+    const finderCount = document.getElementById("finderCount");
+    const moduleFrame = document.getElementById("moduleFrame");
+    const loadingBar = document.getElementById("loadingBar");
+    const topCrumb = document.getElementById("topCrumb");
+    const markDoneBtn = document.getElementById("markDoneBtn");
+    const prevModBtn = document.getElementById("prevModBtn");
+    const nextModBtn = document.getElementById("nextModBtn");
+    const openRawBtn = document.getElementById("openRawBtn");
+    const progText = document.getElementById("progText");
+    const progFill = document.getElementById("progFill");
+    const toggleRailBtn = document.getElementById("toggleRailBtn");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const startPrimaryBtn = document.getElementById("startPrimaryBtn");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const resetProgBtn = document.getElementById("resetProgBtn");
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function getTopicHits(mod, q) {
+      if (!q) return [];
+      const filename = mod.file.split("/").pop();
+      const topics = TOPIC_INDEX[filename] || [];
+      return topics.filter(t => t.toLowerCase().includes(q)).slice(0, 4);
+    }
+
+    function matchesQuery(mod, q) {
+      if (!q) return true;
+      const hay = [mod.step, mod.title, mod.sub, mod.why, mod.phase, ...mod.tags].join(" ").toLowerCase();
+      if (hay.includes(q)) return true;
+      return getTopicHits(mod, q).length > 0;
+    }
+
+    function renderNavInto(container) {
+      const q = searchQuery.trim().toLowerCase();
+      let html = `<button type="button" class="roadmap-link" data-nav="roadmap" ${activeId === null ? 'aria-current="page"' : ''}>
+        <span>🧭</span><span>00 · Prep Alignment Roadmap</span>
+      </button>`;
+
+      let anyVisible = false;
+      for (const group of CURRICULUM) {
+        const visible = group.modules.filter(m => matchesQuery(m, q));
+        if (!visible.length) continue;
+        anyVisible = true;
+        html += `<div class="phase-group"><div class="phase-title">${esc(group.phase)}</div>`;
+        for (const m of visible) {
+          const isCurrent = activeId === m.id;
+          const isDone = doneSet.has(m.id);
+          const hits = getTopicHits(m, q);
+          html += `<button type="button" class="mod-btn ${isDone ? "is-done" : ""}" data-nav="${esc(m.id)}" ${isCurrent ? 'aria-current="page"' : ''}>
+            <span class="mod-num">${esc(m.step)}</span>
+            <span class="mod-meta">
+              <span class="mod-name">${esc(m.title)}</span>
+              <span class="mod-sub">${esc(m.sub)}</span>
+              ${hits.length ? `<span class="mod-hits">${hits.map(h => `<span class="hit-pill">${esc(h)}</span>`).join("")}</span>` : ""}
+            </span>
+            <span class="mod-check" aria-hidden="true">${isDone ? "✓" : "○"}</span>
+          </button>`;
+        }
+        html += `</div>`;
+      }
+
+      if (!anyVisible) {
+        html += `<p style="padding:14px 8px;font-size:12.5px;color:#94a3b8">No modules or topics match "${esc(searchQuery)}".</p>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderRoadmap() {
+      const q = searchQuery.trim().toLowerCase();
+      let totalShown = 0;
+      let html = "";
+
+      for (const group of CURRICULUM) {
+        const visible = group.modules.filter(m => matchesQuery(m, q));
+        if (!visible.length) continue;
+        totalShown += visible.length;
+
+        html += `<section class="phase-section">
+          <div class="phase-header">
+            <h2>${esc(group.phase)}</h2>
+            <span>${esc(group.phaseDesc)}</span>
+          </div>
+          <div class="card-grid">`;
+
+        for (const m of visible) {
+          const isDone = doneSet.has(m.id);
+          const hits = getTopicHits(m, q);
+          const displayTags = hits.length ? hits : m.tags;
+          html += `<article class="mod-card ${isDone ? "is-done" : ""}">
+            <div class="card-top">
+              <span class="step-badge">STEP ${esc(m.step)} / 13</span>
+              <button type="button" class="card-done-btn" data-toggle-done="${esc(m.id)}">${isDone ? "✓ Completed" : "Mark done"}</button>
+            </div>
+            <h3>${esc(m.title)}</h3>
+            <p class="mod-why">${esc(m.why)}</p>
+            <div class="tag-row">
+              ${displayTags.map(t => `<span class="topic-tag ${hits.length ? "matched" : ""}">${esc(t)}</span>`).join("")}
+            </div>
+            <div class="card-foot">
+              <span>${esc(m.sub)}</span>
+              <button type="button" class="open-btn" data-open-mod="${esc(m.id)}">Open lab →</button>
+            </div>
+          </article>`;
+        }
+
+        html += `</div></section>`;
+      }
+
+      if (!totalShown) {
+        html = `<div style="text-align:center;padding:48px 20px;color:#475569">
+          <p style="font-size:16px;font-weight:700">No topics matched "${esc(searchQuery)}"</p>
+          <p style="font-size:13.5px">Try keywords like <code>Binary Search</code>, <code>Sliding Window</code>, <code>HashMap</code>, <code>Recursion</code>, or <code>Stack</code>.</p>
+        </div>`;
+      }
+
+      roadmapGrid.innerHTML = html;
+      finderCount.textContent = q
+        ? `Found ${totalShown} of ${ALL_MODULES.length} modules matching "${searchQuery}"`
+        : `Showing all ${ALL_MODULES.length} modules across ${CURRICULUM.length} prep phases`;
+    }
+
+    function updateProgressUI() {
+      const doneCount = doneSet.size;
+      const total = ALL_MODULES.length;
+      progText.textContent = `${doneCount} / ${total} done`;
+      progFill.style.width = `${Math.round((doneCount / total) * 100)}%`;
+
+      const lastId = loadJson(STORAGE_LAST, null);
+      const lastMod = ALL_MODULES.find(m => m.id === lastId);
+      if (lastMod && lastMod.id !== ALL_MODULES[0].id) {
+        resumeBtn.style.display = "inline-block";
+        resumeBtn.textContent = `Resume Step ${lastMod.step} · ${lastMod.title}`;
+        resumeBtn.onclick = () => selectModule(lastMod.id);
+      } else {
+        resumeBtn.style.display = "none";
+      }
+    }
+
+    function updateTopbar() {
+      const idx = ALL_MODULES.findIndex(m => m.id === activeId);
+      if (idx === -1) {
+        topCrumb.innerHTML = `<small>PREP ALIGNMENT</small>Study Roadmap (13 Modules)`;
+        markDoneBtn.classList.add("hidden");
+        openRawBtn.classList.add("hidden");
+        prevModBtn.disabled = true;
+        nextModBtn.disabled = false;
+        nextModBtn.innerHTML = `<span class="hide-sm">Start Step 01</span> →`;
+      } else {
+        const mod = ALL_MODULES[idx];
+        const isDone = doneSet.has(mod.id);
+        topCrumb.innerHTML = `<small>STEP ${esc(mod.step)} / 13</small>${esc(mod.title)}`;
+        markDoneBtn.classList.remove("hidden");
+        markDoneBtn.classList.toggle("done-active", isDone);
+        markDoneBtn.innerHTML = isDone ? `✓<span class="hide-xs"> Completed</span>` : `✓<span class="hide-xs"> Mark done</span>`;
+        markDoneBtn.setAttribute("aria-label", isDone ? "Completed (click to undo)" : "Mark module done");
+
+        openRawBtn.classList.remove("hidden");
+        openRawBtn.href = mod.file;
+
+        prevModBtn.disabled = false;
+        prevModBtn.innerHTML = idx === 0
+          ? `← <span class="hide-sm">Roadmap</span>`
+          : `← <span class="hide-sm">Step ${esc(ALL_MODULES[idx - 1].step)}</span>`;
+
+        nextModBtn.disabled = idx === ALL_MODULES.length - 1;
+        nextModBtn.innerHTML = idx === ALL_MODULES.length - 1
+          ? `<span class="hide-sm">Finish </span>✓`
+          : `<span class="hide-sm">Step ${esc(ALL_MODULES[idx + 1].step)}</span> →`;
+      }
+    }
+
+    function selectModule(id, updateHash = true) {
+      if (!id || id === "roadmap") {
+        activeId = null;
+        roadmapView.classList.remove("hidden");
+        moduleFrame.classList.add("hidden");
+        loadingBar.classList.remove("active");
+        document.title = "Java & DSA Placement Prep — Complete Visual Studio";
+        if (updateHash) history.replaceState(null, "", "#roadmap");
+      } else {
+        const mod = ALL_MODULES.find(m => m.id === id);
+        if (!mod) return selectModule("roadmap", updateHash);
+        activeId = mod.id;
+        saveJson(STORAGE_LAST, mod.id);
+        roadmapView.classList.add("hidden");
+        moduleFrame.classList.remove("hidden");
+        loadingBar.classList.add("active");
+        moduleFrame.title = `${mod.step} · ${mod.title}`;
+        if (moduleFrame.getAttribute("src") !== mod.file) {
+          moduleFrame.src = mod.file;
+        } else {
+          loadingBar.classList.remove("active");
+        }
+        document.title = `${mod.step} · ${mod.title} — Java & DSA Prep Hub`;
+        if (updateHash) history.replaceState(null, "", `#${mod.id}`);
+      }
+
+      renderNavInto(desktopNav);
+      renderNavInto(mobileNav);
+      updateTopbar();
+      updateProgressUI();
+
+      if (mobileDrawer.open) {
+        mobileDrawer.close();
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function toggleDone(id) {
+      if (doneSet.has(id)) doneSet.delete(id);
+      else doneSet.add(id);
+      saveJson(STORAGE_DONE, [...doneSet]);
+      renderNavInto(desktopNav);
+      renderNavInto(mobileNav);
+      renderRoadmap();
+      updateTopbar();
+      updateProgressUI();
+    }
+
+    function syncSearch(val) {
+      searchQuery = val;
+      if (railSearch.value !== val) railSearch.value = val;
+      if (mobileSearch.value !== val) mobileSearch.value = val;
+      if (roadmapSearch.value !== val) roadmapSearch.value = val;
+      renderNavInto(desktopNav);
+      renderNavInto(mobileNav);
+      renderRoadmap();
+    }
+
+    // Event wiring
+    moduleFrame.addEventListener("load", () => {
+      loadingBar.classList.remove("active");
+    });
+
+    [desktopNav, mobileNav].forEach(nav => {
+      nav.addEventListener("click", e => {
+        const btn = e.target.closest("[data-nav]");
+        if (btn) selectModule(btn.dataset.nav);
+      });
+    });
+
+    roadmapGrid.addEventListener("click", e => {
+      const openBtn = e.target.closest("[data-open-mod]");
+      if (openBtn) {
+        selectModule(openBtn.dataset.openMod);
+        return;
+      }
+      const doneBtn = e.target.closest("[data-toggle-done]");
+      if (doneBtn) {
+        toggleDone(doneBtn.dataset.toggleDone);
+      }
+    });
+
+    [railSearch, mobileSearch, roadmapSearch].forEach(inp => {
+      inp.addEventListener("input", e => syncSearch(e.target.value));
+    });
+
+    markDoneBtn.addEventListener("click", () => {
+      if (activeId) toggleDone(activeId);
+    });
+
+    prevModBtn.addEventListener("click", () => {
+      const idx = ALL_MODULES.findIndex(m => m.id === activeId);
+      if (idx <= 0) selectModule("roadmap");
+      else selectModule(ALL_MODULES[idx - 1].id);
+    });
+
+    nextModBtn.addEventListener("click", () => {
+      const idx = ALL_MODULES.findIndex(m => m.id === activeId);
+      if (idx === -1) selectModule(ALL_MODULES[0].id);
+      else if (idx < ALL_MODULES.length - 1) selectModule(ALL_MODULES[idx + 1].id);
+    });
+
+    startPrimaryBtn.addEventListener("click", () => selectModule(ALL_MODULES[0].id));
+
+    toggleRailBtn.addEventListener("click", () => {
+      const collapsed = appShell.classList.toggle("rail-collapsed");
+      toggleRailBtn.setAttribute("aria-expanded", String(!collapsed));
+    });
+
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileDrawer.showModal();
+      mobileMenuBtn.setAttribute("aria-expanded", "true");
+    });
+
+    closeDrawerBtn.addEventListener("click", () => {
+      mobileDrawer.close();
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    });
+
+    mobileDrawer.addEventListener("click", e => {
+      if (e.target === mobileDrawer) {
+        mobileDrawer.close();
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    mobileDrawer.addEventListener("close", () => {
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    });
+
+    resetProgBtn.addEventListener("click", () => {
+      if (!confirm("Reset overall module completion progress?")) return;
+      doneSet.clear();
+      saveJson(STORAGE_DONE, []);
+      renderNavInto(desktopNav);
+      renderNavInto(mobileNav);
+      renderRoadmap();
+      updateTopbar();
+      updateProgressUI();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        (activeId === null ? roadmapSearch : railSearch).focus();
+      } else if (e.altKey && e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (!prevModBtn.disabled) prevModBtn.click();
+      } else if (e.altKey && e.key === "ArrowRight") {
+        e.preventDefault();
+        if (!nextModBtn.disabled) nextModBtn.click();
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hash = location.hash.replace(/^#/, "");
+      selectModule(hash || "roadmap", false);
+    });
+
+    // Init
+    renderRoadmap();
+    const initialHash = location.hash.replace(/^#/, "");
+    if (initialHash && (initialHash === "roadmap" || ALL_MODULES.some(m => m.id === initialHash))) {
+      selectModule(initialHash, false);
+    } else {
+      selectModule("roadmap", false);
+    }
+  </script>
+</body>
+</html>
